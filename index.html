@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>SPL - Metode Numerik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ================= DASHBOARD ================= -->
+    <div id="dashboard" class="page">
+        <h1>KALKULATOR</h1>
+        <p>Pilih metode penyelesaian SPL</p>
+
+        <button class="menu-btn" onclick="showPage('gj')">
+            Metode Gauss Jordan
+        </button>
+
+        <button class="menu-btn" onclick="showPage('jacobi')">
+            Metode Eliminasi Jacobi
+        </button>
+    </div>
+
+    <!-- ================= GAUSS JORDAN ================= -->
+    <div id="gauss-jordan" class="page">
+        <button class="back" onclick="showPage('dashboard')">← Kembali</button>
+
+        <h2>Metode Gauss Jordan (2 Variabel)</h2>
+
+        <table>
+            <tr>
+                <td><input id="gj_a11"></td>
+                <td><input id="gj_a12"></td>
+                <td>|</td>
+                <td><input id="gj_b1"></td>
+            </tr>
+            <tr>
+                <td><input id="gj_a21"></td>
+                <td><input id="gj_a22"></td>
+                <td>|</td>
+                <td><input id="gj_b2"></td>
+            </tr>
+        </table>
+
+        <button onclick="hitungGaussJordan()">Hitung</button>
+
+        <pre id="gj_langkah"></pre>
+        <p id="gj_hasil"></p>
+    </div>
+
+    <!-- ================= JACOBI ================= -->
+    <div id="jacobi" class="page">
+        <button class="back" onclick="showPage('dashboard')">← Kembali</button>
+
+        <h2>Metode Eliminasi Jacobi (3 Variabel)</h2>
+
+        <table>
+            <tr>
+                <td><input id="a11"></td>
+                <td><input id="a12"></td>
+                <td><input id="a13"></td>
+                <td>|</td>
+                <td><input id="b1"></td>
+            </tr>
+            <tr>
+                <td><input id="a21"></td>
+                <td><input id="a22"></td>
+                <td><input id="a23"></td>
+                <td>|</td>
+                <td><input id="b2"></td>
+            </tr>
+            <tr>
+                <td><input id="a31"></td>
+                <td><input id="a32"></td>
+                <td><input id="a33"></td>
+                <td>|</td>
+                <td><input id="b3"></td>
+            </tr>
+        </table>
+
+        <p>Jumlah Iterasi:
+            <input id="iterasi" value="5">
+        </p>
+
+        <button onclick="hitungJacobi()">Hitung</button>
+        <pre id="output"></pre>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
